@@ -5,6 +5,11 @@ import AdPlaceholder from '../components/AdPlaceholder.astro';
 import { getCollection } from 'astro:content';
 import { url } from '../utils/url';
 import { mbaGroups } from '../data/mbaGroups';
+import fs from 'node:fs';
+
+// 小説CTAの見出し画像。public/ に置かれていれば使い、なければCSSの代替表示にする
+const novelsVisual = ['novels-cta.jpg', 'novels-cta.png', 'novels-cta.webp']
+  .find(f => fs.existsSync(new URL('../../public/' + f, import.meta.url)));
 
 const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -55,14 +60,32 @@ const mbaGroupsWithPosts = mbaGroups
   ====================================================== -->
   <section class="hero">
     <div class="hero-inner container">
-      <div class="hero-tag">Personal Blog</div>
-      <h1 class="hero-title">
-        人生を豊かにする<br />知恵と物語
-      </h1>
-      <div class="hero-actions">
-        <a href={url('/blog')} class="btn btn-primary">全記事を読む</a>
-        <a href={url('/about')} class="btn btn-outline">About</a>
+      <div class="hero-text">
+        <div class="hero-tag">Personal Blog</div>
+        <h1 class="hero-title">
+          人生を豊かにする<br />知恵と物語
+        </h1>
+        <div class="hero-actions">
+          <a href={url('/blog')} class="btn btn-primary">全記事を読む</a>
+          <a href={url('/novels')} class="btn btn-novel">動く小説を読む</a>
+          <a href={url('/about')} class="btn btn-outline">About</a>
+        </div>
       </div>
+
+      <a href={url('/novels')} class:list={['hero-visual', { 'hero-visual--image': novelsVisual }]} aria-label="動く小説を読む">
+        {novelsVisual ? (
+          <img src={url('/' + novelsVisual)} alt="" class="hero-visual-image" />
+        ) : (
+          <div class="novel-preview">
+            <div class="novel-line"></div>
+            <div class="novel-line novel-line--short"></div>
+            <div class="novel-line"></div>
+            <div class="novel-line novel-line--medium"></div>
+            <div class="novel-line novel-line--short"></div>
+          </div>
+        )}
+        <span class="hero-visual-caption">スクロールで動く小説</span>
+      </a>
     </div>
     <div class="scroll-hint" aria-hidden="true">
       <span class="scroll-hint-text">SCROLL</span>
@@ -163,33 +186,6 @@ const mbaGroupsWithPosts = mbaGroups
   </section>
   )}
 
-  <!-- ======================================================
-       Interactive Novels CTA
-  ====================================================== -->
-  <section class="section-block section-novels">
-    <div class="container">
-      <div class="novels-cta">
-        <div class="novels-cta-text">
-          <div class="novels-cta-tag">新体験</div>
-          <h2 class="novels-cta-title">動く小説を<br />読んでみませんか？</h2>
-          <p class="novels-cta-desc">
-            スクロールに連動したアニメーションで語られる物語。<br />
-            読むのではなく、「体験する」小説の世界へ。
-          </p>
-          <a href={url('/novels')} class="btn btn-primary">小説を読む</a>
-        </div>
-        <div class="novels-cta-visual" aria-hidden="true">
-          <div class="novel-preview">
-            <div class="novel-line"></div>
-            <div class="novel-line novel-line--short"></div>
-            <div class="novel-line"></div>
-            <div class="novel-line novel-line--medium"></div>
-            <div class="novel-line novel-line--short"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 </BaseLayout>
 
 <style>
@@ -217,8 +213,56 @@ const mbaGroupsWithPosts = mbaGroups
   position: relative;
   z-index: 1;
   padding-top: var(--space-xl);
-  padding-bottom: var(--space-md);
-  max-width: 680px;
+  padding-bottom: var(--space-xl);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: var(--space-2xl);
+  align-items: center;
+}
+.hero-text { max-width: 560px; }
+
+/* 小説への導線を兼ねたビジュアル */
+.hero-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  background: color-mix(in srgb, var(--cat-novel) 6%, white);
+  border: 1.5px solid color-mix(in srgb, var(--cat-novel) 25%, var(--color-border));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  transition: transform var(--transition-md), box-shadow var(--transition-md), border-color var(--transition-md);
+}
+.hero-visual:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--cat-novel);
+}
+/* 画像そのものを見せたいので、枠と背景は外す */
+.hero-visual--image {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+.hero-visual--image:hover {
+  border-color: transparent;
+  box-shadow: none;
+}
+.hero-visual-image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  display: block;
+}
+.hero-visual-caption {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--cat-novel);
 }
 .hero-tag {
   display: inline-block;
@@ -249,6 +293,12 @@ const mbaGroupsWithPosts = mbaGroups
 }
 .hero-lead strong { color: var(--color-accent); font-weight: 700; }
 .hero-actions { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+.btn-novel {
+  background: var(--cat-novel);
+  color: #fff;
+  border: 1.5px solid var(--cat-novel);
+}
+.btn-novel:hover { background: color-mix(in srgb, var(--cat-novel) 85%, black); }
 
 /* Scroll hint */
 .scroll-hint {
@@ -284,8 +334,6 @@ const mbaGroupsWithPosts = mbaGroups
 .section-popular { background: #f5f3ec; border-bottom: 1px solid var(--color-border); }
 .section-categories { background: #fdfcf8; border-bottom: 1px solid var(--color-border); }
 .section-mba    { background: #f5f3ec; border-bottom: 1px solid var(--color-border); }
-.section-novels { background: #fdfcf8; }
-
 .ad-wrap { padding: var(--space-lg) var(--space-lg) 0; }
 
 /* ============================================================
@@ -423,30 +471,6 @@ li:last-child .mba-post-link { border-bottom: none; }
 /* ============================================================
    Novels CTA
    ============================================================ */
-.novels-cta {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-2xl);
-  align-items: center;
-  background: color-mix(in srgb, var(--cat-novel) 6%, white);
-  border: 1.5px solid color-mix(in srgb, var(--cat-novel) 25%, var(--color-border));
-  border-radius: var(--radius-lg);
-  padding: var(--space-2xl);
-  box-shadow: var(--shadow-sm);
-}
-.novels-cta-tag {
-  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
-  color: var(--cat-novel); border: 1.5px solid var(--cat-novel);
-  display: inline-block; padding: 3px 12px; border-radius: 100px;
-  margin-bottom: var(--space-lg); background: white;
-}
-.novels-cta-title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  line-height: 1.4; margin-bottom: var(--space-lg); color: var(--color-text);
-}
-.novels-cta-desc { color: var(--color-text-muted); line-height: 1.8; margin-bottom: var(--space-xl); }
-.novels-cta-visual { display: flex; justify-content: center; align-items: center; }
 .novel-preview { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 280px; }
 .novel-line { height: 2px; background: var(--cat-novel); border-radius: 1px; opacity: 0.4; animation: novelPulse 2.5s ease-in-out infinite; }
 .novel-line--short { width: 45%; }
@@ -466,13 +490,16 @@ li:last-child .mba-post-link { border-bottom: none; }
   .category-grid { grid-template-columns: repeat(2, 1fr); }
   .posts-grid { grid-template-columns: repeat(2, 1fr); }
   .mba-groups { grid-template-columns: repeat(2, 1fr); }
+  .hero-inner { gap: var(--space-xl); }
 }
 @media (max-width: 768px) {
   .featured-grid { grid-template-columns: 1fr; }
-  .novels-cta { grid-template-columns: 1fr; }
-  .novels-cta-visual { display: none; }
   .br-desktop { display: none; }
   .mba-groups { grid-template-columns: 1fr; }
+  /* ヒーローは縦積みにし、ビジュアルは文言とボタンの下へ */
+  .hero-inner { grid-template-columns: 1fr; gap: var(--space-xl); }
+  .hero-text { max-width: none; }
+  .hero-visual { max-width: 420px; width: 100%; margin: 0 auto; }
 }
 @media (max-width: 480px) {
   .category-grid { grid-template-columns: repeat(2, 1fr); }
