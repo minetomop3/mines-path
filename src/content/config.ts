@@ -11,6 +11,8 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     keywords: z.string().optional(),
     draft: z.boolean().default(false),
+    // アフィリエイトリンクを含む記事に true。ステマ規制対応の広告表示が出る
+    hasAffiliate: z.boolean().default(false),
     originalSource: z.string().optional(),
     originalFile: z.string().optional(),
     isNovel: z.boolean().default(false),

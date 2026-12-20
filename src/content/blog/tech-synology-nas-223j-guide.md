@@ -135,4 +135,4 @@ DS223jは、単なるデータの保管庫というより、知識を整理し�
 
 スペックは決して高くありませんが、家庭で使うぶんには十分です。これからNASを検討される方の参考になればうれしいです。
 
-Obsidianとの連携については[こちらの記事](/blog/tech-obsidian-pkm-guide/)に、写真管理については[Synology Photos 実践ガイド](/blog/tech-synology-photos-guide/)に、それぞれ詳しく書いています。
+Obsidianとの連携については[こちらの記事](/blog/tech-obsidian-pkm-guide/)に、写真管理については[Synology Photos 実践ガイド](/blog/tech-synology-photos-guide/)に、バックアップについては[Hyper Backup の使い方](/blog/tech-synology-hyper-backup-guide/)に、それぞれ詳しく書いています。

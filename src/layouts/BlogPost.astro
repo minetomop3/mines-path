@@ -3,6 +3,7 @@ import BaseLayout from './BaseLayout.astro';
 import AdPlaceholder from '../components/AdPlaceholder.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
 import TableOfContents from '../components/TableOfContents.astro';
+import AffiliateNotice from '../components/AffiliateNotice.astro';
 import { url } from '../utils/url';
 import type { CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
@@ -13,7 +14,7 @@ interface Props {
 }
 
 const { post, headings = [] } = Astro.props;
-const { title, description, pubDate, category, categorySlug, tags, keywords, heroImage } = post.data;
+const { title, description, pubDate, category, categorySlug, tags, keywords, heroImage, hasAffiliate } = post.data;
 const imgSrc = heroImage ?? null;
 
 const formattedDate = pubDate.toLocaleDateString('ja-JP', {
@@ -62,6 +63,7 @@ const formattedDate = pubDate.toLocaleDateString('ja-JP', {
     </div>
 
     <div class="content-container">
+      {hasAffiliate && <AffiliateNotice />}
       <TableOfContents headings={headings} />
       <div class="prose article-body">
         <slot />

@@ -1,0 +1,56 @@
+---
+// 景品表示法（ステルスマーケティング規制・2023年10月施行）への対応。
+// アフィリエイトリンクを含む記事では、広告であることが一般消費者に
+// 明瞭に分かるよう、本文の冒頭で表示する。
+//
+// 記事の frontmatter に hasAffiliate: true を書いた記事だけに出る。
+// 既定は false なので、プログラム未参加のうちは一切表示されない。
+---
+
+<aside class="affiliate-notice" role="note">
+  <span class="affiliate-notice-badge">広告</span>
+  <p class="affiliate-notice-text">
+    この記事には広告（アフィリエイトリンク）が含まれています。リンク経由で商品が購入された場合、売上の一部が当サイトに還元されることがあります。紹介する商品は実際に使用した経験や公開情報をもとに選んでおり、報酬の有無によって評価を変えることはありません。
+  </p>
+</aside>
+
+<style>
+.affiliate-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  margin: 0 0 var(--space-xl);
+}
+
+.affiliate-notice-badge {
+  flex-shrink: 0;
+  background: var(--color-text-muted);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  margin-top: 2px;
+}
+
+.affiliate-notice-text {
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .affiliate-notice {
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+  }
+  .affiliate-notice-badge { align-self: flex-start; }
+}
+</style>
