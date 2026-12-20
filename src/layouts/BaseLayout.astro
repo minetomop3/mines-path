@@ -13,14 +13,14 @@ interface Props {
 
 const {
   title,
-  description = 'mines-path ～豊かさを創る、自分と道～ MBA経営学、AI・プログラミング、エッセイ、小説を発信するパーソナルサイト。',
-  keywords = 'MBA, 経営学, AI, プログラミング, エッセイ, 小説, ブログ',
+  description = 'mines-path ～豊かさを創る～ Synology NASと自宅サーバー、AI・プログラミング、エッセイ、小説を発信するパーソナルサイト。',
+  keywords = 'Synology NAS, 自宅サーバー, NAS 初期設定, AI, プログラミング, エッセイ, 小説, ブログ',
   ogImage = '/og-default.png',
   noindex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const siteTitle = title === 'Home' ? 'mines-path ～豊かさを創る、自分と道～' : `${title} | mines-path ～豊かさを創る、自分と道～`;
+const siteTitle = title === 'Home' ? 'mines-path ～豊かさを創る～' : `${title} | mines-path ～豊かさを創る～`;
 ---
 
 <!doctype html>
@@ -44,7 +44,7 @@ const siteTitle = title === 'Home' ? 'mines-path ～豊かさを創る、自分�
   <meta property="og:title" content={siteTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImage} />
-  <meta property="og:site_name" content="mines-path ～豊かさを創る、自分と道～" />
+  <meta property="og:site_name" content="mines-path ～豊かさを創る～" />
   <meta property="og:locale" content="ja_JP" />
 
   <!-- Twitter Card -->
