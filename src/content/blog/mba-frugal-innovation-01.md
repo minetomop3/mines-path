@@ -11,7 +11,7 @@ tags:
   - "経営学"
   - "フルーガル・イノベーション"
 keywords: "フルーガルイノベーション, Frugal Innovation, イノベーション, 経営学, MBA, 新興国, サステナビリティ"
-draft: false
+draft: true
 isNovel: false
 originalSource: "original"
 related:

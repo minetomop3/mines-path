@@ -1,14 +1,20 @@
 ---
 import { url } from '../utils/url';
+import { getCollection } from 'astro:content';
 
-const navLinks = [
+// 公開記事が1件もないカテゴリはナビから落とす（記事をdraftに戻せば自動で復活する）
+const publishedPosts = await getCollection('blog', ({ data }) => !data.draft);
+const liveCategories = new Set(publishedPosts.map(p => p.data.categorySlug));
+
+const navCandidates = [
   { href: url('/blog'), label: 'Blog' },
-  { href: url('/category/mba'), label: '経営学' },
-  { href: url('/category/tech'), label: 'AI・Tech' },
-  { href: url('/category/essay'), label: 'エッセイ' },
+  { href: url('/category/mba'), label: '経営学', category: 'mba' },
+  { href: url('/category/tech'), label: 'AI・Tech', category: 'tech' },
+  { href: url('/category/essay'), label: 'エッセイ', category: 'essay' },
   { href: url('/novels'), label: '小説' },
   { href: url('/about'), label: 'About' },
 ];
+const navLinks = navCandidates.filter(l => !l.category || liveCategories.has(l.category));
 
 const currentPath = Astro.url.pathname;
 ---

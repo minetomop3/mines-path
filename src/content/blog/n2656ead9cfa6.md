@@ -9,7 +9,7 @@ tags:
   - "新規事業"
   - "MBA"
 keywords: "プロダクト4P, 新規事業, マーケティング, 落とし穴, 実行"
-draft: false
+draft: true
 heroImage: "/blog-images/n2656ead9cfa6_1756039537-DXS9Je7lZNLcjYParvTnMzgx.png"
 isNovel: false
 originalSource: "note"

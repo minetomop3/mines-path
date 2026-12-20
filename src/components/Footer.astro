@@ -1,6 +1,17 @@
 ---
 import { url } from '../utils/url';
+import { getCollection } from 'astro:content';
 const year = new Date().getFullYear();
+
+// 公開記事が1件もないカテゴリはリンクを出さない（draftを戻せば自動で復活する）
+const publishedPosts = await getCollection('blog', ({ data }) => !data.draft);
+const liveCategories = new Set(publishedPosts.map(p => p.data.categorySlug));
+const footerCategories = [
+  { slug: 'mba',   label: '経営学 / MBA' },
+  { slug: 'tech',  label: 'AI・プログラミング' },
+  { slug: 'essay', label: '日々のエッセイ' },
+  { slug: 'novel', label: '小説・創作' },
+].filter(c => liveCategories.has(c.slug));
 ---
 
 <footer class="site-footer">
@@ -20,10 +31,9 @@ const year = new Date().getFullYear();
       <nav class="footer-nav">
         <h3 class="footer-nav-title">カテゴリ</h3>
         <ul>
-          <li><a href={url('/category/mba')}>経営学 / MBA</a></li>
-          <li><a href={url('/category/tech')}>AI・プログラミング</a></li>
-          <li><a href={url('/category/essay')}>日々のエッセイ</a></li>
-          <li><a href={url('/category/novel')}>小説・創作</a></li>
+          {footerCategories.map(cat => (
+            <li><a href={url(`/category/${cat.slug}`)}>{cat.label}</a></li>
+          ))}
         </ul>
       </nav>
 

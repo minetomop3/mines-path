@@ -9,7 +9,7 @@ tags:
   - "貢献"
   - "MBA"
 keywords: "貢献, イノベーション, 競争, 破壊なき創造, 共存"
-draft: false
+draft: true
 heroImage: "/blog-images/n8efe94da1fe9_7910ee66d706f7bfa2ca7ea152183ca2.png"
 isNovel: false
 originalSource: "note"

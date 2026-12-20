@@ -12,7 +12,7 @@ tags:
   - "クリステンセン"
   - "論文"
 keywords: "破壊的イノベーション, クリステンセン, 論文の読み方, MBA, 経営学, disruptive innovation, 学術英語"
-draft: false
+draft: true
 isNovel: false
 originalSource: "original"
 related:

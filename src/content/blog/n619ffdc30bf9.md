@@ -9,7 +9,7 @@ tags:
   - "イノベーション"
   - "MBA"
 keywords: "クリステンセン, イノベーション理論, 吉本, 愛着, MBA, 価値"
-draft: false
+draft: true
 heroImage: "/blog-images/n619ffdc30bf9_1771760909-aM6WKT9i1cbSfhroNClmsUEA.png"
 isNovel: false
 originalSource: "note"

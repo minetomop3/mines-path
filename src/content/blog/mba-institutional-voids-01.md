@@ -12,7 +12,7 @@ tags:
   - "新興国戦略"
   - "経営戦略"
 keywords: "制度の隙間, Institutional Voids, 制度的空白, 新興国市場, タルン・カナ, クリシュナ・パレプ, 新興国戦略, 経営学, MBA, 市場仲介機関, リープフロッグ"
-draft: false
+draft: true
 isNovel: false
 originalSource: "original"
 related:

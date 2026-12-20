@@ -9,7 +9,7 @@ tags:
   - "クリステンセン"
   - "MBA"
 keywords: "マックポーク, 破壊的イノベーション, クリステンセン, MBA, マクドナルド"
-draft: false
+draft: true
 isNovel: false
 originalSource: "note"
 originalTitle: "マックポーク復活に学ぶ「破壊的イノベーション」の戦略"

@@ -9,7 +9,7 @@ tags:
   - "破壊なき創造"
   - "MBA"
 keywords: "ブルーオーシャン, 破壊なき創造, 競争戦略, 市場創造, MBA"
-draft: false
+draft: true
 heroImage: "/blog-images/nbd658cd1ebd9_1763911039-UmFABM16plSHboWitgTdfV89.png"
 isNovel: false
 originalSource: "note"

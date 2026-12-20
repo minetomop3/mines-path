@@ -9,7 +9,7 @@ tags:
   - "GEMBA"
   - "MBA"
 keywords: "GEMBA, ミンツバーグ, 戦略サファリ, 現場力, 日本企業, MBA"
-draft: false
+draft: true
 heroImage: "/blog-images/n48ef026dbd1b_1768744672-eYsZMQLW0SpTkIb73cfaDX54.png"
 isNovel: false
 originalSource: "note"

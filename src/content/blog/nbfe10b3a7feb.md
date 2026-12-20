@@ -9,7 +9,7 @@ tags:
   - "イノベーション"
   - "MBA"
 keywords: "破壊なき市場創造, イノベーション, 非顧客, ブルーオーシャン"
-draft: false
+draft: true
 heroImage: "/blog-images/nbfe10b3a7feb_1750594019-rylfEwSP7Iix3VkHUBAnpoha.png"
 isNovel: false
 originalSource: "note"

@@ -9,7 +9,7 @@ tags:
   - "MBA"
   - "競争分析"
 keywords: "ポーター5フォース, 競争戦略, MBA, 経営分析, 競合分析"
-draft: false
+draft: true
 originalSource: "note"
 originalFile: "sample-mba-01.md"
 related:

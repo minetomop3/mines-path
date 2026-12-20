@@ -9,7 +9,7 @@ tags:
   - "MBA"
   - "差別化"
 keywords: "イノベーション, 差別化, 高付加価値, MBA, 農業, ビジネス"
-draft: false
+draft: true
 heroImage: "/blog-images/nff99ceb8215f_1772974338-K1QfO8Nj6o5XpUsG3lxAVInS.png"
 isNovel: false
 originalSource: "note"

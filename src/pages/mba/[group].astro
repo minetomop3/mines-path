@@ -7,10 +7,14 @@ import { url } from '../../utils/url';
 import type { GetStaticPaths } from 'astro';
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  return mbaGroups.map(group => ({
-    params: { group: group.slug },
-    props: { group },
-  }));
+  // 公開記事が1件もないグループはページ自体を生成しない（空ページ防止）
+  const published = await getCollection('blog', ({ data }) => !data.draft);
+  return mbaGroups
+    .filter(group => group.slugs.some(slug => published.some(p => p.slug === slug)))
+    .map(group => ({
+      params: { group: group.slug },
+      props: { group },
+    }));
 };
 
 const { group } = Astro.props;

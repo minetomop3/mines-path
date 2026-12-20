@@ -9,12 +9,16 @@ import { mbaGroups } from '../data/mbaGroups';
 const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-const categories = [
+const allCategories = [
   { slug: 'mba',   label: '経営学 / MBA',       desc: 'ビジネス戦略・フレームワーク・経営思想',   icon: '📊', color: 'var(--cat-mba)'   },
   { slug: 'tech',  label: 'AI・プログラミング',  desc: 'Claude API・機械学習・開発ノウハウ',       icon: '⚙️', color: 'var(--cat-tech)'  },
   { slug: 'essay', label: '日々のエッセイ',       desc: '思考の断片・日常観察・生き方',             icon: '✍️', color: 'var(--cat-essay)' },
   { slug: 'novel', label: '小説・創作',           desc: '短編小説・詩・インタラクティブ作品',       icon: '📖', color: 'var(--cat-novel)' },
 ];
+
+// 公開記事が1件もないカテゴリは出さない（draftを戻せば自動で復活する）
+const liveCategorySlugs = new Set(allPosts.map(p => p.data.categorySlug));
+const categories = allCategories.filter(c => liveCategorySlugs.has(c.slug));
 
 // 最新記事
 const latestPosts = allPosts.slice(0, 6);
@@ -34,13 +38,15 @@ const popularPosts = popularSlugs
 
 // 経営学サブカテゴリ（各グループ最大3件）
 const mbaPosts = allPosts.filter(p => p.data.categorySlug === 'mba');
-const mbaGroupsWithPosts = mbaGroups.map(group => ({
-  ...group,
-  posts: group.slugs
-    .map(s => mbaPosts.find(p => p.slug === s))
-    .filter(Boolean)
-    .slice(0, 3),
-}));
+const mbaGroupsWithPosts = mbaGroups
+  .map(group => ({
+    ...group,
+    posts: group.slugs
+      .map(s => mbaPosts.find(p => p.slug === s))
+      .filter(Boolean)
+      .slice(0, 3),
+  }))
+  .filter(group => group.posts.length > 0);
 ---
 
 <BaseLayout title="Home">
@@ -128,6 +134,7 @@ const mbaGroupsWithPosts = mbaGroups.map(group => ({
   <!-- ======================================================
        MBA Deep Dive
   ====================================================== -->
+  {mbaGroupsWithPosts.length > 0 && (
   <section class="section-block section-mba">
     <div class="container">
       <div class="section-header">
@@ -159,6 +166,7 @@ const mbaGroupsWithPosts = mbaGroups.map(group => ({
       </div>
     </div>
   </section>
+  )}
 
   <!-- ======================================================
        Interactive Novels CTA
